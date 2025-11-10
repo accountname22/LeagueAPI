@@ -1,7 +1,7 @@
 import requests as r
 
 class apiRequest:
-    KEY = "RGAPI-f84ccb8b-23d0-443c-81b8-9d460408871c"
+    KEY = "RGAPI-61a8feea-7bd1-4ddb-a756-52b12ef658ed"
 
     @classmethod
     def getByRiotId(cls, gameName: str, tagLine: str):
@@ -41,7 +41,7 @@ class driver:
         # Have user provide account information
         gameName = input("please enter username: ")
         tagLine = input(("please enter tagline (for example NA1): "))
-        selection = input("Options \n 1. Champion Mastery\n 2. Last 20 matches\n 3. Get match data\n")
+
 
 
         # Example Riot ID
@@ -53,22 +53,21 @@ class driver:
         print(summoner_data)
 
         # Get Champion Mastery Using puuid
-        while selection == 1:
-            mastery_data = apiRequest.getChampionMastery(riot_id_data['puuid'])
-            champion_data = {entry['championId']: entry for entry in mastery_data}
-            print(champion_data[17])
+        mastery_data = apiRequest.getChampionMastery(riot_id_data['puuid'])
+        champion_data = {entry['championId']: entry for entry in mastery_data}
+        print(champion_data[17])
 
         # Get Array of the Last 20 MatchID
-        while selection == 2:
-            recent_match_data = apiRequest.getRecentMatches(riot_id_data['puuid'])
-            print(recent_match_data)
+
+        recent_match_data = apiRequest.getRecentMatches(riot_id_data['puuid'])
+        print(recent_match_data)
 
         # Get Specific Data from last most recent match
-        while selection == 3:
-            match = apiRequest.getMatchData(recent_match_data[0])
-            print(match)
-            for vars in match['metadata']['participants']:
-                print(apiRequest.getChampionMastery(vars))
+
+        match = apiRequest.getMatchData(recent_match_data[0])
+        print(match)
+        for vars in match['metadata']['participants']:
+         print(apiRequest.getChampionMastery(vars))
          # Get and print data
 
         # Get team information from most recent match
